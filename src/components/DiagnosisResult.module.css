@@ -1,0 +1,563 @@
+/* Modern Container Styles */
+.resultContainer {
+  animation: fadeIn 0.6s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Overview Card Styles */
+.overviewCard {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.15));
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1);
+  transition: all 0.3s ease;
+}
+
+.overviewCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+}
+
+.overviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.overviewTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e0e7ff;
+  margin: 0;
+  background: linear-gradient(135deg, #818cf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.overviewStats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #a5b4fc;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.statValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e0e7ff;
+}
+
+.analysisCard {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.analysisTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #bbf7d0;
+  margin: 0 0 12px 0;
+}
+
+.analysisText {
+  font-size: 15px;
+  color: #a7f3d0;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Diagnosis List and Card Styles */
+.diagnosisList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.diagnosisCard {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(37, 37, 36, 0.7));
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.diagnosisCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.diagnosisHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.diagnosisInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  min-width: 250px;
+}
+
+
+
+.diagnosisName {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f0f9ff;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.diagnosisDescription {
+  margin: 0;
+  font-size: 15px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.diagnosisMetrics {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  min-width: 150px;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.metricLabel {
+  font-size: 13px;
+  color: #a5b4fc;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.metricValue {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Solution Card Styles */
+.solutionCard {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.solutionTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: #bbf7d0;
+  margin: 0 0 16px 0;
+}
+
+.solutionList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.solutionItem {
+  padding: 12px 0;
+  padding-left: 32px;
+  position: relative;
+  color: #a7f3d0;
+  font-size: 15px;
+  line-height: 1.7;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.1);
+}
+
+.solutionItem:last-child {
+  border-bottom: none;
+}
+
+.solutionItem::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.2);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+
+
+/* Symptoms Card Styles */
+.symptomsCard {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.symptomsTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #93c5fd;
+  margin: 0 0 16px 0;
+}
+
+.symptomsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.symptomTag {
+  display: inline-block;
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  transition: all 0.3s ease;
+  cursor: help;
+  white-space: nowrap;
+}
+
+.symptomTag:hover {
+  background: rgba(99, 102, 241, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.noSymptomsText {
+  color: #94a3b8;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Information Card Styles */
+.infoCard {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 10px;
+  backdrop-filter: blur(10px);
+  border-left: 4px solid #3b82f6;
+}
+
+.infoTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #93c5fd;
+  margin: 0 0 12px 0;
+}
+
+.infoText {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Warning Card Styles */
+.warningCard {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+  border-left: 4px solid #f59e0b;
+}
+
+.warningIcon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.warningContent {
+  flex: 1;
+  color: #fbbf24;
+  line-height: 1.6;
+}
+
+.warningContent strong {
+  color: #fed7aa;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Action Panel Styles */
+.actionPanel {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.newDiagnosisButton, .printButton {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.newDiagnosisButton {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+}
+
+.newDiagnosisButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.printButton {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+  color: white;
+}
+
+.printButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(100, 116, 139, 0.4);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* No Match Container Styles */
+.noMatchContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  padding: 20px;
+}
+
+.noMatchCard {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(37, 37, 36, 0.8));
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.noMatchCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.noMatchIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.noMatchTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 0 0 16px 0;
+}
+
+.noMatchMessage {
+  color: #cbd5e1;
+  line-height: 1.7;
+  font-size: 16px;
+  margin: 0 0 24px 0;
+}
+
+.suggestionCard {
+  background: rgba(99, 102, 241, 0.1);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  margin: 0 auto 24px;
+  max-width: 400px;
+  backdrop-filter: blur(10px);
+}
+
+.suggestionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #a5b4fc;
+  margin: 0 0 12px 0;
+}
+
+.suggestionText {
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 14px;
+}
+
+.resetButton {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resetButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .overviewHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .overviewStats {
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .statItem {
+    min-width: 100px;
+  }
+
+  .diagnosisHeader {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .diagnosisInfo {
+    min-width: unset;
+  }
+
+  .diagnosisMetrics {
+    align-items: stretch;
+  }
+
+  .actionPanel {
+    flex-direction: column;
+  }
+
+  .newDiagnosisButton, .printButton {
+    min-width: unset;
+  }
+
+  .noMatchCard {
+    padding: 30px 20px;
+    margin: 0 10px;
+  }
+
+  .suggestionCard {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .resultContainer {
+    gap: 16px;
+    padding: 10px;
+  }
+
+  .overviewCard, .diagnosisCard, .symptomsCard, .infoCard, .warningCard {
+    padding: 20px 16px;
+  }
+
+  .overviewTitle {
+    font-size: 20px;
+  }
+
+  .diagnosisName {
+    font-size: 18px;
+  }
+
+  .statItem {
+    min-width: 80px;
+    padding: 10px 12px;
+  }
+
+  .metricItem {
+    align-items: flex-start;
+  }
+}

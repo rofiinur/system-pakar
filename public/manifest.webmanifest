@@ -1,0 +1,18 @@
+{
+  "name": "Sistem Pakar Diagnosis Hardware",
+  "short_name": "Sistem Pakar",
+  "description": "Sistem pakar untuk diagnosis masalah perangkat keras komputer/laptop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon",
+      "purpose": "any maskable"
+    }
+  ]
+}

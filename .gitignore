@@ -1,0 +1,77 @@
+# Dependencies
+node_modules/
+
+#ai
+.iflow/
+.claude-flow/
+.claude/
+.crush/
+.continue/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+
+# Environment variables
+.env*
+!.env.example
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# Temporary folders
+tmp/
+temp/
+
+# Next.js specific
+.next/**
+!.next/cache/
+!.next/cache/.gitkeep
+
+# Output of static export
+out/**
+
+# npm debug log
+npm-debug.log*
+
+# Yarn
+yarn-debug.log*
+yarn-error.log*
+
+# Lock files
+package-lock.json
+yarn.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sensitive files
+*.key
+*.pem
+*.crt
+*.cert

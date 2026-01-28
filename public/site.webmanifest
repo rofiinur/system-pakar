@@ -1,0 +1,14 @@
+{
+  "name": "Sistem Pakar Diagnosis Hardware",
+  "short_name": "Sistem Pakar",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "theme_color": "#667eea",
+  "background_color": "#667eea",
+  "display": "standalone"
+}

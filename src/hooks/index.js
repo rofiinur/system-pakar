@@ -1,0 +1,1 @@
+export { useDiagnosis } from './useDiagnosis'

@@ -1,0 +1,639 @@
+// Basis pengetahuan sistem pakar untuk diagnosis hardware
+// Gejala: G1-G13 (berbagai masalah hardware)
+
+export const SYMPTOMS = [
+  { id: 'G1', label: 'Masalah daya atau baterai', description: 'Laptop tidak menyala, baterai cepat habis, atau tidak bisa dicharge' },
+  { id: 'G2', label: 'Masalah tampilan layar', description: 'Layar gelap, garis-garis, flickering, atau tidak menampilkan gambar' },
+  { id: 'G3', label: 'Laptop terlalu panas', description: 'Laptop cepat panas, kipas berisik, atau mati sendiri karena panas' },
+  { id: 'G4', label: 'Masalah performa atau boot', description: 'Laptop lambat, sering hang, atau tidak bisa booting' },
+  { id: 'G5', label: 'Masalah audio', description: 'Suara tidak keluar, speaker berdengung, atau audio tidak jelas' },
+  { id: 'G6', label: 'Masalah port USB', description: 'Port USB tidak berfungsi, perangkat tidak terdeteksi' },
+  { id: 'G7', label: 'Masalah keyboard', description: 'Tombol tidak merespon, stuck, atau tidak bisa mengetik' },
+  { id: 'G8', label: 'Masalah WiFi atau jaringan', description: 'Tidak bisa terhubung ke WiFi, sinyal lemah, atau koneksi terputus-putus' },
+  { id: 'G9', label: 'Masalah kamera', description: 'Kamera tidak aktif, gambar buram, atau tidak bisa digunakan' },
+  { id: 'G10', label: 'Masalah touchpad', description: 'Touchpad tidak merespon, gerakan tidak lancar, atau tidak sensitif' },
+  { id: 'G11', label: 'Masalah hard drive/SSD', description: 'Penyimpanan tidak terdeteksi, akses lambat, atau muncul error I/O' },
+  { id: 'G12', label: 'Masalah kartu grafis', description: 'Gambar pecah, garis-garis aneh, atau tampilan tidak normal' },
+  { id: 'G13', label: 'Masalah BIOS/UEFI', description: 'Tidak bisa masuk BIOS, error saat startup, atau konfigurasi tidak tersimpan' }
+]
+
+// Basis pengetahuan diagnosis
+export const DIAGNOSIS_RULES = [
+  {
+    id: 'BATERAI_RUSAK',
+    name: 'Baterai Rusak',
+    symptoms: { 
+      G1: 'Ya', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Baterai laptop mengalami kerusakan atau sudah mencapai akhir masa pakainya.',
+    solutions: [
+      'Cek kondisi fisik baterai (apakah menggembung atau bocor)',
+      'Coba reset baterai dengan menekan tombol power selama 30 detik',
+      'Ganti baterai dengan yang baru atau original',
+      'Pastikan charger berfungsi dengan baik'
+    ],
+    severity: 'Medium'
+  },
+  {
+    id: 'LAYAR_RUSAK',
+    name: 'Layar atau Kabel Fleksibel LCD Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Ya', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Kerusakan pada panel LCD atau kabel fleksibel yang menghubungkan motherboard ke layar.',
+    solutions: [
+      'Cek koneksi kabel fleksibel LCD',
+      'Pastikan kabel tidak terlepas atau rusak',
+      'Ganti panel LCD jika rusak',
+      'Periksa inverter (untuk laptop lama)'
+    ],
+    severity: 'High'
+  },
+  {
+    id: 'OVERHEAT',
+    name: 'Overheat karena Kipas Mati atau Debu Berlebih',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Ya', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Sistem pendingin tidak berfungsi optimal, menyebabkan suhu berlebihan.',
+    solutions: [
+      'Bersihkan debu dari kipas dan heatsink',
+      'Ganti thermal paste processor',
+      'Pastikan kipas berputar normal',
+      'Gunakan laptop di permukaan datar dan ventilasi baik'
+    ],
+    severity: 'Medium'
+  },
+  {
+    id: 'RAM_HDD_RUSAK',
+    name: 'RAM Longgar atau Hard Disk Bad Sector',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Ya', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Komponen penyimpanan atau memori mengalami kerusakan atau koneksi longgar.',
+    solutions: [
+      'Cek koneksi RAM (reseat RAM)',
+      'Ganti RAM jika rusak',
+      'Cek hard disk dengan software diagnostik',
+      'Backup data sebelum ganti hard disk',
+      'Pertimbangkan upgrade ke SSD'
+    ],
+    severity: 'High'
+  },
+  {
+    id: 'SPEAKER_RUSAK',
+    name: 'Speaker Internal Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Ya', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Speaker internal laptop mengalami kerusakan atau kabel putus.',
+    solutions: [
+      'Cek pengaturan volume dan driver audio',
+      'Coba headphone eksternal untuk memastikan',
+      'Bersihkan speaker dari debu',
+      'Ganti speaker internal jika rusak'
+    ],
+    severity: 'Low'
+  },
+  {
+    id: 'USB_RUSAK',
+    name: 'Port USB Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Ya', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Port USB mengalami kerusakan fisik atau masalah koneksi.',
+    solutions: [
+      'Coba port USB lain yang berfungsi',
+      'Cek pengaturan USB di BIOS',
+      'Update driver USB controller',
+      'Ganti port USB jika rusak secara fisik'
+    ],
+    severity: 'Low'
+  },
+  {
+    id: 'KEYBOARD_RUSAK',
+    name: 'Keyboard Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Ya', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Tombol tidak merespon, stuck, atau tidak bisa mengetik.',
+    solutions: [
+      'Bersihkan keyboard dari debu dan kotoran',
+      'Cek koneksi internal keyboard',
+      'Ganti keyboard jika rusak',
+      'Gunakan keyboard eksternal sementara'
+    ],
+    severity: 'Low'
+  },
+  {
+    id: 'WIFI_RUSAK',
+    name: 'Adapter WiFi Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Ya', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Tidak bisa terhubung ke jaringan WiFi, adapter tidak terdeteksi.',
+    solutions: [
+      'Cek pengaturan jaringan di BIOS',
+      'Update driver WiFi adapter',
+      'Ganti adapter WiFi internal',
+      'Gunakan USB WiFi adapter'
+    ],
+    severity: 'Medium'
+  },
+  {
+    id: 'CAMERA_RUSAK',
+    name: 'Kamera Internal Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Ya', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Kamera internal tidak aktif atau mengalami kerusakan.',
+    solutions: [
+      'Cek izin akses kamera di sistem operasi',
+      'Update driver kamera',
+      'Ganti kabel koneksi kamera',
+      'Ganti kamera internal jika rusak'
+    ],
+    severity: 'Low'
+  },
+  {
+    id: 'TOUCHPAD_RUSAK',
+    name: 'Touchpad Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Ya', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Touchpad tidak merespon atau tidak sensitif.',
+    solutions: [
+      'Cek pengaturan touchpad di sistem operasi',
+      'Update driver touchpad',
+      'Matikan touchpad lalu hidupkan kembali',
+      'Ganti touchpad jika rusak secara fisik'
+    ],
+    severity: 'Low'
+  },
+  {
+    id: 'STORAGE_RUSAK',
+    name: 'Hard Drive atau SSD Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Ya', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Ya', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Data tidak bisa diakses, suara bunyi klik pada HDD, atau error I/O.',
+    solutions: [
+      'Segera backup data yang tersisa',
+      'Gunakan software recovery data jika perlu',
+      'Ganti storage device dengan yang baru',
+      'Pertimbangkan upgrade ke SSD untuk performa lebih baik'
+    ],
+    severity: 'High'
+  },
+  {
+    id: 'GPU_RUSAK',
+    name: 'Kartu Grafis Rusak',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Ya', G3: 'Ya', G4: 'Ya', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Ya', G13: 'Tidak' 
+    },
+    description: 'Masalah tampilan grafis parah, garis-garis aneh, atau tidak bisa boot ke OS.',
+    solutions: [
+      'Cek koneksi GPU internal',
+      'Update driver grafis',
+      'Ganti kartu grafis jika rusak',
+      'Konsultasi dengan teknisi untuk repair'
+    ],
+    severity: 'Critical'
+  },
+  {
+    id: 'BIOS_ERROR',
+    name: 'BIOS/UEFI Error',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Ya', G3: 'Tidak', G4: 'Ya', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Ya' 
+    },
+    description: 'Laptop tidak bisa POST, layar hitam saat startup, atau error BIOS.',
+    solutions: [
+      'Reset BIOS ke default settings',
+      'Update BIOS ke versi terbaru',
+      'Cek baterai CMOS',
+      'Konsultasi dengan teknisi untuk flashing BIOS'
+    ],
+    severity: 'Critical'
+  },
+  {
+    id: 'MOTHERBOARD_ERROR',
+    name: 'Motherboard Error',
+    symptoms: { 
+      G1: 'Ya', G2: 'Ya', G3: 'Ya', G4: 'Ya', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Kerusakan pada motherboard yang mempengaruhi multiple komponen.',
+    solutions: [
+      'Cek semua kabel dan koneksi motherboard',
+      'Periksa komponen yang terbakar',
+      'Ganti motherboard jika rusak',
+      'Konsultasi dengan teknisi profesional'
+    ],
+    severity: 'Critical'
+  },
+  {
+    id: 'KOMBO_DAYA_LAYAR',
+    name: 'Kombinasi Baterai dan Layar',
+    symptoms: { 
+      G1: 'Ya', G2: 'Ya', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Masalah pada sistem daya dan tampilan secara bersamaan.',
+    solutions: [
+      'Cek kabel fleksibel LCD',
+      'Pastikan baterai terpasang dengan benar',
+      'Coba tanpa baterai (gunakan charger langsung)',
+      'Periksa koneksi motherboard'
+    ],
+    severity: 'High'
+  },
+  {
+    id: 'KOMBO_OVERHEAT_PERFORMA',
+    name: 'Kombinasi Overheat dan Performa',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Ya', G4: 'Ya', G5: 'Tidak', G6: 'Tidak', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Tidak', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Overheat menyebabkan penurunan performa sistem.',
+    solutions: [
+      'Bersihkan sistem pendingin',
+      'Ganti thermal paste',
+      'Pastikan ventilasi baik',
+      'Monitor suhu dengan software'
+    ],
+    severity: 'High'
+  },
+  {
+    id: 'KOMBO_AUDIO_USB',
+    name: 'Kombinasi Audio dan USB',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Ya', G6: 'Ya', 
+      G7: 'Tidak', G8: 'Tidak', G9: 'Ya', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Masalah pada sistem audio, port USB, dan kamera.',
+    solutions: [
+      'Cek driver audio, USB controller, dan kamera',
+      'Update BIOS',
+      'Periksa kabel internal',
+      'Ganti motherboard jika diperlukan'
+    ],
+    severity: 'Medium'
+  },
+  {
+    id: 'KOMBO_USB_KEYBOARD_CAMERA',
+    name: 'Kombinasi USB, Keyboard, dan Kamera',
+    symptoms: { 
+      G1: 'Tidak', G2: 'Tidak', G3: 'Tidak', G4: 'Tidak', G5: 'Tidak', G6: 'Ya', 
+      G7: 'Ya', G8: 'Tidak', G9: 'Ya', G10: 'Tidak', G11: 'Tidak', G12: 'Tidak', G13: 'Tidak' 
+    },
+    description: 'Masalah pada port USB, keyboard, dan kamera secara bersamaan.',
+    solutions: [
+      'Cek driver USB, keyboard, dan kamera',
+      'Update BIOS',
+      'Periksa kabel internal',
+      'Ganti motherboard jika diperlukan'
+    ],
+    severity: 'Medium'
+  }
+]
+
+/**
+ * Improved diagnosis algorithm that calculates likelihood scores for all possible diagnoses
+ * instead of relying solely on best match
+ */
+export function diagnoseHardware(symptoms) {
+  // Validasi input
+  if (!symptoms || typeof symptoms !== 'object') {
+    return {
+      error: 'Input gejala tidak valid',
+      diagnosis: null
+    }
+  }
+
+  // Array untuk menyimpan semua diagnosis dengan skor probabilitas
+  const diagnosisScores = [];
+
+  // Proses setiap aturan diagnosis
+  for (const rule of DIAGNOSIS_RULES) {
+    let score = 0;
+    let maxPossibleScore = 0;
+    let matchedSymptoms = 0;
+    let totalRelevantSymptoms = 0;
+    let positiveMatches = 0;
+    let positiveMismatches = 0;
+    let negativeMatches = 0;
+    let negativeMismatches = 0;
+
+    // Iterasi semua gejala dalam aturan
+    for (const [symptomId, expectedValue] of Object.entries(rule.symptoms)) {
+      const actualValue = symptoms[symptomId];
+      
+      // Jika gejala ini disediakan oleh pengguna
+      if (actualValue !== undefined) {
+        totalRelevantSymptoms++;
+        
+        if (expectedValue === 'Ya') {
+          // Gejala seharusnya Ya
+          if (actualValue === 'Ya') {
+            // Bobot positif tinggi untuk kecocokan gejala penting
+            score += 2;
+            positiveMatches++;
+            matchedSymptoms++;
+          } else {
+            // Penalti berat untuk gejala penting yang tidak cocok
+            score -= 3;
+            positiveMismatches++;
+          }
+        } else if (expectedValue === 'Tidak') {
+          // Gejala seharusnya Tidak
+          if (actualValue === 'Tidak') {
+            // Bobot sedang untuk kecocokan gejala negatif
+            score += 1;
+            negativeMatches++;
+            matchedSymptoms++;
+          } else {
+            // Penalti ringan untuk gejala negatif yang tidak cocok
+            score -= 1;
+            negativeMismatches++;
+          }
+        }
+        
+        // Tambahkan ke skor maksimum yang mungkin dicapai
+        maxPossibleScore += expectedValue === 'Ya' ? 2 : 1;
+      } else {
+        // Jika gejala tidak disediakan, kita tidak menghitungnya dalam skor
+        // tapi tetap perlu tahu berapa banyak gejala yang seharusnya relevan
+        maxPossibleScore += expectedValue === 'Ya' ? 2 : 1;
+      }
+    }
+    
+    // Normalisasi skor agar berada dalam rentang 0-100 berdasarkan kecocokan
+    let normalizedScore = 0;
+    if (maxPossibleScore > 0) {
+      normalizedScore = Math.max(0, (score / maxPossibleScore) * 100);
+    }
+    
+    // Hitung persentase kecocokan berdasarkan gejala yang disediakan
+    const matchPercentage = totalRelevantSymptoms > 0 
+      ? Math.round((matchedSymptoms / totalRelevantSymptoms) * 100) 
+      : 0;
+
+    diagnosisScores.push({
+      rule,
+      score: normalizedScore,
+      matchPercentage,
+      positiveMatches,
+      positiveMismatches,
+      negativeMatches,
+      negativeMismatches,
+      totalRelevantSymptoms,
+      matchedSymptoms,
+      maxPossibleScore
+    });
+  }
+
+  // Urutkan berdasarkan skor tertinggi
+  diagnosisScores.sort((a, b) => b.score - a.score);
+
+  // Filter diagnosis dengan skor positif (kemungkinan valid)
+  const validDiagnoses = diagnosisScores.filter(d => d.score > 0);
+
+  // Jika tidak ada diagnosis valid, kembalikan pesan kosong
+  if (validDiagnoses.length === 0) {
+    return {
+      diagnosis: null,
+      message: 'Tidak ada diagnosis yang cocok dengan gejala yang diberikan.',
+      confidence: 'Low',
+      matchPercentage: 0,
+      partialMatch: false,
+      details: {},
+      relevantDiagnoses: []
+    };
+  }
+
+  // Ambil diagnosis teratas sebagai hasil utama
+  const topDiagnosis = validDiagnoses[0];
+
+  // Tentukan tingkat kepercayaan berdasarkan skor
+  let confidence = 'Low';
+  if (topDiagnosis.score >= 75) {
+    confidence = 'High';
+  } else if (topDiagnosis.score >= 40) {
+    confidence = 'Medium';
+  }
+
+  // Dapatkan semua diagnosis yang relevan untuk ditampilkan
+  // Filter hanya diagnosis yang memiliki kecocokan minimal (skor > 0)
+  // Tapi juga pertimbangkan diagnosis dengan beberapa gejala cocok meskipun skor rendah
+  const selectedSymptomCount = Object.values(symptoms).filter(value => value === 'Ya').length;
+  const relevantDiagnoses = validDiagnoses
+    .filter(d => {
+      // Termasuk diagnosis dengan skor positif ATAU
+      // diagnosis dengan beberapa gejala cocok (minimal 2) meskipun skor rendah
+      return d.score > 0 || (d.matchedSymptoms >= 2 && selectedSymptomCount > 2);
+    })
+    .map(d => ({
+      rule: d.rule,
+      confidence: calculateConfidenceFromScore(d.score),
+      matchRatio: d.matchPercentage / 100,
+      score: d.score,
+      matchedSymptomsCount: d.matchedSymptoms
+    }))
+    // Urutkan kembali berdasarkan skor tertinggi
+    .sort((a, b) => b.score - a.score);
+
+  // Dapatkan daftar gejala yang dipilih dengan keterangannya
+  const selectedSymptomDetails = getSelectedSymptoms(symptoms);
+  
+  // Analisis komprehensif berdasarkan semua gejala yang dipilih
+  const comprehensiveAnalysis = generateComprehensiveAnalysis(symptoms);
+
+  return {
+    diagnosis: topDiagnosis.rule,
+    symptoms: symptoms,
+    confidence: confidence,
+    matchPercentage: Math.round(topDiagnosis.score),
+    partialMatch: topDiagnosis.positiveMismatches > 0,
+    comprehensiveAnalysis,
+    relevantDiagnoses,
+    details: {
+      matchedSymptoms: topDiagnosis.matchedSymptoms,
+      totalRelevantSymptoms: topDiagnosis.totalRelevantSymptoms,
+      positiveMatches: topDiagnosis.positiveMatches,
+      positiveMismatches: topDiagnosis.positiveMismatches,
+      negativeMatches: topDiagnosis.negativeMatches,
+      negativeMismatches: topDiagnosis.negativeMismatches,
+      totalScore: topDiagnosis.score,
+      foundMatchingDiagnosis: true,
+      allSymptomsMatch: topDiagnosis.positiveMismatches === 0 && topDiagnosis.negativeMismatches === 0,
+      allPositiveSymptomsMatched: topDiagnosis.positiveMismatches === 0,
+      inputSymptomsMatched: topDiagnosis.matchedSymptoms,
+      inputSymptomsMismatched: topDiagnosis.positiveMismatches + topDiagnosis.negativeMismatches,
+      priorityScore: topDiagnosis.score,
+      selectedSymptomDetails: selectedSymptomDetails
+    }
+  };
+}
+
+// Fungsi untuk menghitung kepercayaan berdasarkan skor
+function calculateConfidenceFromScore(score) {
+  if (score >= 75) return 'High';
+  if (score >= 40) return 'Medium';
+  return 'Low';
+}
+
+// Fungsi untuk mendapatkan gejala yang dipilih
+export function getSelectedSymptoms(symptoms) {
+  if (!symptoms) {
+    return [];
+  }
+
+  const selected = [];
+  for (const [id, value] of Object.entries(symptoms)) {
+    if (value === 'Ya') {
+      const symptom = SYMPTOMS.find(s => s.id === id);
+      if (symptom) {
+        selected.push(symptom);
+      }
+    }
+  }
+  return selected;
+}
+
+// Fungsi untuk mendapatkan informasi tentang diagnosis
+export function getDiagnosisInfo(diagnosisId) {
+  return DIAGNOSIS_RULES.find(rule => rule.id === diagnosisId);
+}
+
+// Fungsi untuk mendapatkan semua diagnosis
+export function getAllDiagnoses() {
+  return DIAGNOSIS_RULES;
+}
+
+// Fungsi untuk menghasilkan analisis komprehensif berdasarkan semua gejala yang dipilih
+export function generateComprehensiveAnalysis(symptoms) {
+  const selectedSymptoms = getSelectedSymptoms(symptoms);
+  const symptomCount = selectedSymptoms.length;
+  
+  // Kelompokkan gejala berdasarkan kategori umum
+  const categories = {
+    'Daya': ['G1'],
+    'Tampilan': ['G2', 'G12'],
+    'Pendinginan': ['G3'],
+    'Performa': ['G4'],
+    'Audio': ['G5'],
+    'I/O': ['G6', 'G7', 'G8', 'G9', 'G10'],
+    'Penyimpanan': ['G11'],
+    'BIOS': ['G13']
+  };
+  
+  // Hitung gejala per kategori
+  const categoryCounts = {};
+  selectedSymptoms.forEach(symptom => {
+    for (const [category, symptomIds] of Object.entries(categories)) {
+      if (symptomIds.includes(symptom.id)) {
+        if (!categoryCounts[category]) {
+          categoryCounts[category] = [];
+        }
+        categoryCounts[category].push(symptom);
+      }
+    }
+  });
+  
+  // Buat deskripsi analisis berdasarkan kategori gejala
+  let analysis = '';
+  
+  if (symptomCount === 1) {
+    analysis = `Anda melaporkan 1 gejala: ${selectedSymptoms[0].label}. `;
+    analysis += `Gejala ini menunjukkan adanya kemungkinan masalah pada ${selectedSymptoms[0].description.toLowerCase()}. `;
+  } else if (symptomCount <= 3) {
+    const symptomLabels = selectedSymptoms.map(s => s.label).join(', ');
+    analysis = `Anda melaporkan ${symptomCount} gejala: ${symptomLabels}. `;
+    analysis += `Kombinasi gejala ini menunjukkan adanya kemungkinan masalah pada beberapa komponen perangkat keras. `;
+  } else {
+    analysis = `Anda melaporkan ${symptomCount} gejala yang tersebar di berbagai komponen perangkat keras. `;
+    
+    // Tambahkan informasi berdasarkan kategori
+    const affectedCategories = Object.keys(categoryCounts);
+    if (affectedCategories.length > 0) {
+      analysis += `Gejala-gejala ini memengaruhi `;
+      const categoryDescriptions = [];
+      
+      for (const [category, symptomsInCategory] of Object.entries(categoryCounts)) {
+        if (symptomsInCategory.length === 1) {
+          categoryDescriptions.push(`${category} (${symptomsInCategory[0].label})`);
+        } else {
+          categoryDescriptions.push(`${category} (${symptomsInCategory.length} gejala)`);
+        }
+      }
+      
+      analysis += `${categoryDescriptions.join(', ')}. `;
+    }
+    
+    if (symptomCount >= 6) {
+      analysis += `Jumlah gejala yang banyak menunjukkan adanya kemungkinan kerusakan multipel atau masalah sistemik pada perangkat Anda. `;
+    }
+  }
+  
+  analysis += `Berdasarkan kombinasi gejala yang Anda alami, sistem merekomendasikan untuk melakukan pemeriksaan menyeluruh terhadap komponen-komponen yang terkait.`;
+  
+  return {
+    summary: analysis,
+    symptomCount,
+    categories: categoryCounts,
+    recommendations: generateRecommendations(categoryCounts, symptomCount)
+  };
+}
+
+// Fungsi untuk menghasilkan rekomendasi berdasarkan analisis kategori
+function generateRecommendations(categoryCounts, symptomCount) {
+  const recommendations = [];
+  
+  if (symptomCount >= 5) {
+    recommendations.push("Melakukan pemeriksaan menyeluruh oleh teknisi profesional");
+    recommendations.push("Mempertimbangkan penggantian komponen secara bertahap");
+  }
+  
+  if (categoryCounts['Daya']) {
+    recommendations.push("Memeriksa sistem daya (baterai, charger, konektor)");
+  }
+  
+  if (categoryCounts['Tampilan']) {
+    recommendations.push("Memeriksa kabel fleksibel layar dan kartu grafis");
+  }
+  
+  if (categoryCounts['Pendinginan']) {
+    recommendations.push("Membersihkan sistem pendingin dan mengganti thermal paste");
+  }
+  
+  if (categoryCounts['Performa']) {
+    recommendations.push("Memeriksa RAM dan sistem pendingin");
+  }
+  
+  if (categoryCounts['Penyimpanan']) {
+    recommendations.push("Melakukan backup data penting segera");
+  }
+  
+  if (categoryCounts['BIOS']) {
+    recommendations.push("Melakukan reset BIOS atau update firmware");
+  }
+  
+  if (recommendations.length === 0) {
+    recommendations.push("Melakukan pemeriksaan menyeluruh oleh teknisi");
+  }
+  
+  return recommendations;
+}
